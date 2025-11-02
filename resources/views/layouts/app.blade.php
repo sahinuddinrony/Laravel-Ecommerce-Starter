@@ -1,4 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>@yield('title','Ecommerce')</title>
+    <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    <script src="{{ mix('js/app.js') }}" defer></script>
+</head>
+
+<body>
+    <nav>
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('cart.index') }}">Cart ({{ count(session('cart',[])) }})</a>
+        @auth
+        <span>{{ auth()->user()->name }}</span>
+        <form method="POST" action="{{ route('logout') }}">@csrf <button>Logout</button></form>
+        @else
+        <a href="{{ route('login') }}">Login</a>
+        @endauth
+    </nav>
+
+    <main>
+        @if(session('success')) <div class="alert">{{ session('success') }}</div> @endif
+        @if(session('error')) <div class="alert">{{ session('error') }}</div> @endif
+        @yield('content')
+    </main>
+</body>
+
+</html>
+
+
+
+
+
+<!-- <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -7,30 +42,30 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+         Fonts -->
+<!-- <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" /> -->
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+<!-- Scripts -->
+<!-- @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+            @include('layouts.navigation') -->
 
-            <!-- Page Heading -->
-            @isset($header)
+<!-- Page Heading -->
+<!-- @isset($header)
                 <header class="bg-white shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
-            @endisset
+            @endisset -->
 
-            <!-- Page Content -->
-            <main>
+<!-- Page Content -->
+<!-- <main>
                 {{ $slot }}
             </main>
         </div>
     </body>
-</html>
+</html> -->
